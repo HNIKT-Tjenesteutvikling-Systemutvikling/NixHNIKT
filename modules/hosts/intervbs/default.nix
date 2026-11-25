@@ -20,6 +20,7 @@
           useUserPackages = true;
           extraSpecialArgs = { inherit inputs; };
           backupFileExtension = ".hm-backup";
+          overwriteBackup = true;
           users.dev.imports = (lib.attrValues config.flake.homeModules) ++ [
             inputs.nix-colors.homeManagerModules.default
             ./_home.nix
