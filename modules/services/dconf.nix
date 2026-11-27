@@ -226,6 +226,7 @@ _: {
               next-entry = [ ];
             };
             "org/gnome/shell/extensions/dash-to-panel" = {
+              multi-monitors = false;
               window-preview-fixed-x = true;
               window-preview-fixed-y = true;
               preview-custom-opacity = 73;
