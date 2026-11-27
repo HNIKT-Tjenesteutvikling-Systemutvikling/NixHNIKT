@@ -15,6 +15,10 @@ _: {
         pkgs.discord
         pkgs.slack
       ];
+
+      monitorsXml = "${config.xdg.configHome}/monitors.xml";
+      persistedMonitorsDir = ".local/state/gnome-monitors";
+      persistedMonitorsXml = "${config.home.homeDirectory}/${persistedMonitorsDir}/monitors.xml";
     in
     {
       options.program.dconf = {
@@ -299,7 +303,35 @@ _: {
             };
           };
 
+          # mutter replaces monitors.xml on every display change, so it can be
+          # neither a home-manager link nor a bind-mounted persisted file.
+          systemd.user = {
+            paths.persist-monitors-xml = {
+              Unit.Description = "Watch GNOME monitors.xml";
+              Path.PathChanged = monitorsXml;
+              Install.WantedBy = [ "default.target" ];
+            };
+            services.persist-monitors-xml = {
+              Unit = {
+                Description = "Persist GNOME monitors.xml";
+                ConditionPathExists = monitorsXml;
+              };
+              Service = {
+                Type = "oneshot";
+                ExecStart = "${pkgs.coreutils}/bin/install -Dm644 ${monitorsXml} ${persistedMonitorsXml}";
+              };
+            };
+          };
+
           home = {
+            persistence."/persist/".directories = [ persistedMonitorsDir ];
+
+            activation.restoreMonitorsXml = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+              if [ -f ${persistedMonitorsXml} ] && [ ! -e ${monitorsXml} ]; then
+                run install -Dm644 ${persistedMonitorsXml} ${monitorsXml}
+              fi
+            '';
+
             file = builtins.listToAttrs (
               map (pkg: {
                 name = ".config/autostart/" + pkg.pname + ".desktop";

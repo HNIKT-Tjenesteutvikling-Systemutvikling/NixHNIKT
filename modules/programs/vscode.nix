@@ -14,6 +14,15 @@ _: {
 
       sharedAliases = import ./_fish-aliases.nix { inherit pkgs lib; };
 
+      vscode = pkgs.vscode.overrideAttrs (_: rec {
+        version = "1.144.0";
+        src = pkgs.fetchurl {
+          name = "VSCode_${version}_linux-x64.tar.gz";
+          url = "https://update.code.visualstudio.com/${version}/linux-x64/stable";
+          hash = "sha256-F7cqfm9ApbXc6YUPEO6hPOc0pjBStn+gIcwB5xWtTPE=";
+        };
+      });
+
       # VS Code only tools
       vscodeOnlyTools = with pkgs; [
         # Language servers and formatters
@@ -97,7 +106,7 @@ _: {
 
         programs.vscode = {
           enable = true;
-          package = pkgs.vscode;
+          package = vscode;
           mutableExtensionsDir = true;
           profiles.default = {
             enableUpdateCheck = false;
@@ -463,7 +472,7 @@ _: {
             export PATH="${vscodeOnlyPath}:${wrappersPath}:${systemToolsPath}:${homeManagerPath}:$PATH"
 
             # Use regular vscode package instead of FHS version to avoid permission issues
-            exec ${pkgs.vscode}/bin/code "$@"
+            exec ${vscode}/bin/code "$@"
           '')
         ];
 
