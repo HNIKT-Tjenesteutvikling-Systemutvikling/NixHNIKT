@@ -12,6 +12,29 @@ _: {
       inherit (osConfig.environment) desktop;
       cfg = config.program.vscode;
 
+      vscodePackage =
+        let
+          version = "1.144.0";
+          source = {
+            x86_64-linux = {
+              platform = "linux-x64";
+              sha256 = "17b72a7e6f40a5b5dce9850f10eea13ce734a63052b67fa021cc01e715ad4cf1";
+            };
+            aarch64-linux = {
+              platform = "linux-arm64";
+              sha256 = "c1758f2144c68b295fb2a3543e93bc03ab99f8ea715cfd0560377092aba0f198";
+            };
+          }.${pkgs.stdenv.hostPlatform.system};
+        in
+        pkgs.vscode.overrideAttrs {
+          inherit version;
+          src = pkgs.fetchurl {
+            name = "VSCode_${version}_${source.platform}.tar.gz";
+            url = "https://update.code.visualstudio.com/${version}/${source.platform}/stable";
+            inherit (source) sha256;
+          };
+        };
+
       sharedAliases = import ./_fish-aliases.nix { inherit pkgs lib; };
 
       # VS Code only tools
@@ -97,7 +120,7 @@ _: {
 
         programs.vscode = {
           enable = true;
-          package = pkgs.vscode;
+          package = vscodePackage;
           mutableExtensionsDir = true;
           profiles.default = {
             enableUpdateCheck = false;
@@ -463,7 +486,7 @@ _: {
             export PATH="${vscodeOnlyPath}:${wrappersPath}:${systemToolsPath}:${homeManagerPath}:$PATH"
 
             # Use regular vscode package instead of FHS version to avoid permission issues
-            exec ${pkgs.vscode}/bin/code "$@"
+            exec ${vscodePackage}/bin/code "$@"
           '')
         ];
 
