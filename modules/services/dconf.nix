@@ -123,6 +123,7 @@ _: {
             "org/gnome/desktop/interface" = {
               color-scheme = config.program.dconf.colorScheme;
               enable-hot-corners = config.program.dconf.enableHotCorners;
+              scaling-factor = lib.hm.gvariant.mkUint32 1;
             };
             "org/gnome/desktop/input-sources" = {
               sources = [
@@ -201,7 +202,6 @@ _: {
                 "discord.desktop"
                 "gimp.desktop"
                 "org.gnome.Nautilus.desktop"
-                "thunderbird.desktop"
                 "firefox-devedition.desktop"
                 "chromium-browser.desktop"
                 "idea-ultimate.desktop"
@@ -252,7 +252,7 @@ _: {
               app-menu = true;
               app-menu-icon = true;
               background-menu = true;
-              clock-menu = false;
+              clock-menu = true;
               controls-manager-spacing-size = 22;
               dash = true;
               dash-icon-size = 0;

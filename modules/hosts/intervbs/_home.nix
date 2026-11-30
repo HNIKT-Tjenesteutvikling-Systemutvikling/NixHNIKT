@@ -35,7 +35,6 @@ in
     "org/gnome/shell".favorite-apps = [
       "org.gnome.Nautilus.desktop"
       "com.gexperts.Tilix.desktop"
-      "thunderbird.desktop"
       "zen.desktop"
       "firefox-devedition.desktop"
       "chromium-browser.desktop"
