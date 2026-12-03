@@ -80,21 +80,6 @@ _: {
           default = "#000000";
           description = "Secondary color of the GNOME screensaver background.";
         };
-        traySize = lib.mkOption {
-          type = lib.types.int;
-          default = 15;
-          description = "Set the tray icon size.";
-        };
-        leftBoxSize = lib.mkOption {
-          type = lib.types.int;
-          default = 17;
-          description = "Set the left box icon size.";
-        };
-        panelSizes = lib.mkOption {
-          type = lib.types.str;
-          default = "{\"0\":46}";
-          description = "Panel size of the GNOME desktop";
-        };
       };
 
       config = lib.mkMerge [
@@ -190,12 +175,6 @@ _: {
                 appindicator.extensionUuid
                 caffeine.extensionUuid
                 clipboard-indicator.extensionUuid
-                dash-to-panel.extensionUuid
-                just-perfection.extensionUuid
-                quick-settings-audio-panel.extensionUuid
-                space-bar.extensionUuid
-                tray-icons-reloaded.extensionUuid
-                user-themes.extensionUuid
               ];
               favorite-apps = lib.mkDefault [
                 "org.gnome.Console.desktop"
@@ -224,67 +203,6 @@ _: {
             };
             "org/gnome/shell/extensions/clipboard-indicator" = {
               next-entry = [ ];
-            };
-            "org/gnome/shell/extensions/dash-to-panel" = {
-              multi-monitors = false;
-              window-preview-fixed-x = true;
-              window-preview-fixed-y = true;
-              preview-custom-opacity = 73;
-              window-preview-size = 127;
-              appicon-padding = 5;
-              appicon-margin = 3;
-              show-tooltip = false;
-              show-showdesktop-hover = true;
-              dot-style-unfocused = "DOTS";
-              dot-style-focused = "DOTS";
-              trans-use-custom-opacity = true;
-              trans-panel-opacity = "0.55";
-              tray-size = config.program.dconf.traySize;
-              leftbox-size = config.program.dconf.leftBoxSize;
-              panel-element-positions = ''{"AUS-0x0000bec6":[{"element":"showAppsButton","visible":true,"position":"stackedTL"},{"element":"activitiesButton","visible":false,"position":"stackedTL"},{"element":"leftBox","visible":true,"position":"stackedTL"},{"element":"taskbar","visible":true,"position":"centered"},{"element":"centerBox","visible":true,"position":"stackedBR"},{"element":"rightBox","visible":true,"position":"stackedBR"},{"element":"dateMenu","visible":true,"position":"stackedBR"},{"element":"systemMenu","visible":true,"position":"stackedBR"},{"element":"desktopButton","visible":true,"position":"stackedBR"}]}'';
-              panel-sizes = config.program.dconf.panelSizes;
-              panel-positions = "{\"0\":\"BOTTOM\"}";
-              showdesktop-button-width = "5";
-              show-apps-icon-file = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake-white.svg";
-            };
-            "org/gnome/shell/extensions/just-perfection" = {
-              accessibility-menu = true;
-              app-menu = true;
-              app-menu-icon = true;
-              background-menu = true;
-              clock-menu = true;
-              controls-manager-spacing-size = 22;
-              dash = true;
-              dash-icon-size = 0;
-              double-super-to-appgrid = true;
-              gesture = true;
-              hot-corner = false;
-              notification-banner-position = 2;
-              osd = false;
-              panel = true;
-              panel-arrow = true;
-              panel-corner-size = 1;
-              panel-in-overview = true;
-              panel-notification-icon = true;
-              panel-size = 36;
-              power-icon = true;
-              ripple-box = false;
-              search = false;
-              show-apps-button = true;
-              startup-status = 0;
-              support-notifier-type = 0;
-              theme = true;
-              window-demands-attention-focus = true;
-              window-picker-icon = false;
-              window-preview-caption = true;
-              window-preview-close-button = true;
-              workspace = true;
-              workspace-background-corner-size = 15;
-              workspace-popup = false;
-              workspaces-in-app-grid = true;
-            };
-            "org/gnome/shell/extensions/user-theme" = {
-              name = "palenight";
             };
             "org/gnome/shell/keybindings" = {
               switch-to-application-1 = [ ];
@@ -352,13 +270,6 @@ _: {
               gnomeExtensions.appindicator
               gnomeExtensions.caffeine
               gnomeExtensions.clipboard-indicator
-              gnomeExtensions.dash-to-panel
-              gnomeExtensions.just-perfection
-              gnomeExtensions.quick-settings-audio-panel
-              gnomeExtensions.space-bar
-              gnomeExtensions.tray-icons-reloaded
-              gnomeExtensions.user-themes
-              palenight-theme
             ];
           };
         })
