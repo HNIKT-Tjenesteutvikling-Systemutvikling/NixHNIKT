@@ -83,7 +83,7 @@ _: {
           };
           systemd-boot = {
             enable = true;
-            configurationLimit = 2;
+            configurationLimit = 3;
           };
         };
         plymouth = {

@@ -11,7 +11,7 @@ _: {
         serviceConfig = {
           Type = "oneshot";
         };
-        unitConfig.RequireMountsFor = [ "/sys" ];
+        unitConfig.RequiresMountsFor = [ "/sys" ];
         script = ''
           echo -1 > /sys/module/usbcore/parameters/autosuspend
         '';
