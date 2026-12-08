@@ -15,11 +15,11 @@ _: {
       sharedAliases = import ./_fish-aliases.nix { inherit pkgs lib; };
 
       vscode = pkgs.vscode.overrideAttrs (_: rec {
-        version = "1.144.0";
+        version = "1.148.0";
         src = pkgs.fetchurl {
           name = "VSCode_${version}_linux-x64.tar.gz";
           url = "https://update.code.visualstudio.com/${version}/linux-x64/stable";
-          hash = "sha256-F7cqfm9ApbXc6YUPEO6hPOc0pjBStn+gIcwB5xWtTPE=";
+          hash = "sha256-es2vAaHXonxVgoFW7D/b51uOCAkHD+zRDeAixJgqDxY=";
         };
       });
 

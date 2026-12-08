@@ -15,6 +15,7 @@ _: {
           type = lib.types.nullOr (
             lib.types.enum [
               "hyprland"
+              "cosmic"
               "gnome"
               "kde"
             ]

@@ -18,7 +18,6 @@
 
   # Modules loaded
   environment.desktop = {
-    windowManager = "gnome";
     graphics = "nvidia";
   };
   service.mysql.enable = true;

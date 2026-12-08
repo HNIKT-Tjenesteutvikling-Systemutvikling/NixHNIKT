@@ -10,6 +10,11 @@ _: {
     in
     {
       boot.initrd.kernelModules = lib.mkIf (desktop.graphics == "nvidia") [ "nvidia" ];
+      boot.kernelModules = lib.mkIf (desktop.graphics == "nvidia") [
+        "nvidia"
+        "nvidia_modeset"
+        "nvidia_drm"
+      ];
       hardware = {
         graphics = {
           enable = true;

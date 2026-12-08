@@ -27,19 +27,21 @@ _: {
           };
           programs.dconf.enable = true; # Needed to manages user settings
           systemd = {
-            user.services.polkit-gnome-authentication-agent-1 = {
-              description = "polkit-gnome-authentication-agent-1";
-              wantedBy = [ "graphical-session.target" ];
-              wants = [ "graphical-session.target" ];
-              after = [ "graphical-session.target" ];
-              serviceConfig = {
-                Type = "simple";
-                ExecStart = "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1";
-                Restart = "on-failure";
-                RestartSec = 1;
-                TimeoutStopSec = 10;
-              };
-            };
+            user.services.polkit-gnome-authentication-agent-1 =
+              lib.mkIf (config.environment.desktop.windowManager != "cosmic")
+                {
+                  description = "polkit-gnome-authentication-agent-1";
+                  wantedBy = [ "graphical-session.target" ];
+                  wants = [ "graphical-session.target" ];
+                  after = [ "graphical-session.target" ];
+                  serviceConfig = {
+                    Type = "simple";
+                    ExecStart = "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1";
+                    Restart = "on-failure";
+                    RestartSec = 1;
+                    TimeoutStopSec = 10;
+                  };
+                };
           };
         })
         (lib.mkIf (config.environment.desktop.windowManager == "gnome") {

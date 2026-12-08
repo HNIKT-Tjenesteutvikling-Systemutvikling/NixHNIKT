@@ -91,6 +91,22 @@ _: {
             };
           };
         })
+        (lib.mkIf desktop.enable {
+          home.file = builtins.listToAttrs (
+            map (pkg: {
+              name = ".config/autostart/" + pkg.pname + ".desktop";
+              value =
+                if pkg ? desktopItem then
+                  {
+                    inherit (pkg.desktopItem) text;
+                  }
+                else
+                  {
+                    source = pkg + "/share/applications/" + pkg.pname + ".desktop";
+                  };
+            }) autostartPrograms
+          );
+        })
         (lib.mkIf (cfg.enable && desktop.windowManager == "gnome") {
 
           gtk.cursorTheme.size = lib.mkForce config.program.dconf.cursorSize;
@@ -249,21 +265,6 @@ _: {
                 run install -Dm644 ${persistedMonitorsXml} ${monitorsXml}
               fi
             '';
-
-            file = builtins.listToAttrs (
-              map (pkg: {
-                name = ".config/autostart/" + pkg.pname + ".desktop";
-                value =
-                  if pkg ? desktopItem then
-                    {
-                      inherit (pkg.desktopItem) text;
-                    }
-                  else
-                    {
-                      source = pkg + "/share/applications/" + pkg.pname + ".desktop";
-                    };
-              }) autostartPrograms
-            );
 
             packages = with pkgs; [
               gnomeExtensions.caffeine
