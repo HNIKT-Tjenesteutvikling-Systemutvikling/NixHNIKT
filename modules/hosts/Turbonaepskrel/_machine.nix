@@ -16,8 +16,5 @@
   };
 
   # Modules loaded
-  environment.desktop = {
-    windowManager = "cosmic";
-  };
   service.mysql.enable = true;
 }

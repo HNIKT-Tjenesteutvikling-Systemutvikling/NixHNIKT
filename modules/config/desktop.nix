@@ -20,7 +20,7 @@ _: {
               "kde"
             ]
           );
-          default = "gnome";
+          default = "cosmic";
           description = "Set what window manager to use.";
         };
         develop = lib.mkOption {
