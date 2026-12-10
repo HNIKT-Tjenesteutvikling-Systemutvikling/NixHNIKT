@@ -31,7 +31,7 @@ _: {
         hash = "sha256-oQ+VX1eruLE/vfstNTp8NZnkxJSKq2L72uJBI4922CA=";
       };
 
-      idea = pkgs.jetbrains.plugins.addPlugins pkgs.jetbrains.idea [ jspPlugin ];
+      idea = pkgs.jetbrains.plugins.addPlugins pkgs.intellij-idea [ jspPlugin ];
     in
     {
       options.program.intellij.enable = lib.mkEnableOption "intellij";
