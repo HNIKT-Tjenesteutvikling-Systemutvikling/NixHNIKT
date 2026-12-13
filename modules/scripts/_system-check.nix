@@ -48,7 +48,8 @@ pkgs.writeShellScriptBin "system-check" /* bash */ ''
         echo "Usage: system-check [-s|--since <time>] [-f|--full]"
         echo ""
         echo "Collects errors first, then warnings, from failed units, the"
-        echo "journal, the kernel, Hyprland, quickshell, GNOME and coredumps."
+        echo "journal, the kernel, Hyprland, quickshell, GNOME, COSMIC, XDG"
+        echo "desktop portals and coredumps."
         echo "Identical messages are grouped with a count; digits are replaced"
         echo "by N so that pids, ids and store hashes collapse into one entry."
         echo ""
@@ -117,6 +118,23 @@ pkgs.writeShellScriptBin "system-check" /* bash */ ''
       -t gnome-shell -t gnome-session-binary -t gdm 2>/dev/null
   }
 
+  ident_at() {
+    ${journalctl} --since "$since" -p "$1" -o short-iso --no-pager 2>/dev/null \
+      | ${cut} -d' ' -f3- \
+      | ${grep} -aE "^($2)(\[[0-9]+\])?: "
+  }
+
+  # Rust components (cosmic-*, xdg-desktop-portal-cosmic) often log through
+  # stderr at info priority, so their level is only visible in the text.
+  ident_level_at() {
+    ident_at 5..7 "$1" \
+      | strip_ansi \
+      | ${grep} -aE "(^|[[:space:]])($2)([[:space:]:]|$)"
+  }
+
+  cosmic='cosmic[a-z0-9-]*'
+  portal='xdg-desktop-portal[a-z0-9-]*'
+
   hyprland_at() {
     local f
     for f in "$runtime"/hypr/*/hyprland.log; do
@@ -141,6 +159,10 @@ pkgs.writeShellScriptBin "system-check" /* bash */ ''
   journal_at 0..3 | record "$errors" "journal"
   kernel_at 0..3 | record "$errors" "kernel"
   gnome_at 0..3 | record "$errors" "gnome"
+  { ident_at 0..3 "$cosmic"; ident_level_at "$cosmic" 'ERROR|CRITICAL|FATAL'; } \
+    | record "$errors" "cosmic"
+  { ident_at 0..3 "$portal"; ident_level_at "$portal" 'ERROR|CRITICAL|FATAL'; } \
+    | record "$errors" "portals"
   hyprland_at ERR | record "$errors" "hyprland"
   quickshell_at 'ERROR|CRITICAL|FATAL' | record "$errors" "quickshell"
   coredumps | record "$errors" "coredumps"
@@ -148,6 +170,10 @@ pkgs.writeShellScriptBin "system-check" /* bash */ ''
   journal_at 4..4 | record "$warnings" "journal"
   kernel_at 4..4 | record "$warnings" "kernel"
   gnome_at 4..4 | record "$warnings" "gnome"
+  { ident_at 4..4 "$cosmic"; ident_level_at "$cosmic" 'WARN'; } \
+    | record "$warnings" "cosmic"
+  { ident_at 4..4 "$portal"; ident_level_at "$portal" 'WARN'; } \
+    | record "$warnings" "portals"
   hyprland_at WARN | record "$warnings" "hyprland"
   quickshell_at 'WARN' | record "$warnings" "quickshell"
 
