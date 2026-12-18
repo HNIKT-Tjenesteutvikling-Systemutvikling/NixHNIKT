@@ -23,27 +23,24 @@ in
     nitch # system info
   ];
 
-  # Gnome dconf overrides
   dconf.settings = {
-    "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0".binding =
-      "<Control><Alt>t";
-    "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0".command = "tilix";
-    "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0".name = "Tilix";
+    "org/gnome/desktop/wm/preferences".button-layout = ":minimize,maximize,close";
 
     "org/gnome/desktop/interface".show-battery-percentage = true;
 
-    "org/gnome/shell".favorite-apps = [
-      "org.gnome.Nautilus.desktop"
-      "com.gexperts.Tilix.desktop"
-      "zen.desktop"
-      "firefox-devedition.desktop"
-      "chromium-browser.desktop"
-      "discord.desktop"
-      "slack.desktop"
-      "dbeaver.desktop"
-      "idea-ultimate.desktop"
-      "code.desktop"
-    ];
+  #  "org/gnome/shell".favorite-apps = [
+  #    "org.gnome.Nautilus.desktop"
+  #    "com.gexperts.Tilix.desktop"
+  #    "thunderbird.desktop"
+  #    "firefox-devedition.desktop"
+  #    "chromium-browser.desktop"
+  #    "discord.desktop"
+  #    "slack.desktop"
+  #    "dbeaver.desktop"
+  #    "idea-ultimate.desktop"
+  #    "code.desktop"
+  #  ];
+
   };
 
   # Home modules to load

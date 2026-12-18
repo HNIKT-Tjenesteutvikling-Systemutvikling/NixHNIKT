@@ -10,6 +10,10 @@ _: {
     };
   };
 
+  dconf.settings = {
+    "org/gnome/desktop/wm/preferences".button-layout = ":minimize,maximize,close";
+  };
+
   # Home modules to load
   program = {
     anydesk.enable = true;
