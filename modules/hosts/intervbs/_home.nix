@@ -28,18 +28,18 @@ in
 
     "org/gnome/desktop/interface".show-battery-percentage = true;
 
-  #  "org/gnome/shell".favorite-apps = [
-  #    "org.gnome.Nautilus.desktop"
-  #    "com.gexperts.Tilix.desktop"
-  #    "thunderbird.desktop"
-  #    "firefox-devedition.desktop"
-  #    "chromium-browser.desktop"
-  #    "discord.desktop"
-  #    "slack.desktop"
-  #    "dbeaver.desktop"
-  #    "idea-ultimate.desktop"
-  #    "code.desktop"
-  #  ];
+    #  "org/gnome/shell".favorite-apps = [
+    #    "org.gnome.Nautilus.desktop"
+    #    "com.gexperts.Tilix.desktop"
+    #    "thunderbird.desktop"
+    #    "firefox-devedition.desktop"
+    #    "chromium-browser.desktop"
+    #    "discord.desktop"
+    #    "slack.desktop"
+    #    "dbeaver.desktop"
+    #    "idea-ultimate.desktop"
+    #    "code.desktop"
+    #  ];
 
   };
 
