@@ -64,11 +64,13 @@ _: {
       options.service.autoUpgrade = {
         enable = lib.mkOption {
           type = lib.types.bool;
-          default = true;
+          default = !config.services.flake-updater.enable;
+          defaultText = lib.literalExpression "!config.services.flake-updater.enable";
           description = ''
             Build from the remote flake whenever it moves, discarding local state.
             The result becomes the default boot entry; it is activated on the next
             reboot rather than switched into the running system.
+            Off by default where flake-updater runs, as the two must not be combined.
           '';
         };
 

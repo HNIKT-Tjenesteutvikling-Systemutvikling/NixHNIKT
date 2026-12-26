@@ -17,6 +17,11 @@ _: {
           ];
           auto-optimise-store = true;
         };
+        gc = {
+          automatic = true;
+          dates = "Mon *-*-* 11:00:00";
+          options = "--delete-older-than 4d";
+        };
       };
     };
 }

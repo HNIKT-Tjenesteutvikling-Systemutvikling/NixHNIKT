@@ -162,6 +162,35 @@
         "type": "github"
       }
     },
+    "flake-updater": {
+      "inputs": {
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "import-tree": [
+          "import-tree"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "pre-commit-hooks-nix": [
+          "pre-commit-hooks-nix"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798292884,
+        "narHash": "sha256-wOve8k+uAUIwroONjpFeWFwf7h7UDS6MAEcTN4tlBz0=",
+        "owner": "Gako358",
+        "repo": "flake-updater",
+        "rev": "43c1c7456e056f0bd0be418ff967113db8649acd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Gako358",
+        "repo": "flake-updater",
+        "type": "github"
+      }
+    },
     "flake-utils": {
       "inputs": {
         "systems": "systems"
@@ -617,6 +646,7 @@
       "inputs": {
         "disko": "disko",
         "flake-parts": "flake-parts",
+        "flake-updater": "flake-updater",
         "hardware": "hardware",
         "home-manager": "home-manager",
         "impermanence": "impermanence",
