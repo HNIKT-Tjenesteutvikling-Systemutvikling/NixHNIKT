@@ -178,11 +178,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798292884,
-        "narHash": "sha256-wOve8k+uAUIwroONjpFeWFwf7h7UDS6MAEcTN4tlBz0=",
+        "lastModified": 1798395422,
+        "narHash": "sha256-OZhVo1gzeIX3EMTqCI9n7sBlwdp/J71fcOyxzF4SRtw=",
         "owner": "Gako358",
         "repo": "flake-updater",
-        "rev": "43c1c7456e056f0bd0be418ff967113db8649acd",
+        "rev": "8714fd85399bc5bc7d42b01dc5263f1e31a3850a",
         "type": "github"
       },
       "original": {
