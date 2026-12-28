@@ -23,6 +23,27 @@ _: {
             "pnpm-10.34.0"
           ];
         };
+        overlays = [
+          (_: prev: {
+            # The 2023 tarball declares a more precise Python package version.
+            mimeo = prev.mimeo.overridePythonAttrs (_: {
+              version = "2023.4.10.20.9.37";
+            });
+
+            npm-lockfile-fix = prev.npm-lockfile-fix.overridePythonAttrs (old: {
+              postPatch = (old.postPatch or "") + ''
+                substituteInPlace setup.py --replace-fail 'version="0.1.0"' 'version="${old.version}"'
+              '';
+            });
+
+            pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
+              (pyFinal: pyPrev: {
+                # Solaar's hid-parser 0.1.0 requires flit_core >=3.2,<4.
+                hid-parser = pyPrev.hid-parser.override { flit-core = pyFinal.flit-core_3; };
+              })
+            ];
+          })
+        ];
         hostPlatform = lib.mkDefault "x86_64-linux";
       };
 
