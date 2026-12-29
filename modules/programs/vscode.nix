@@ -40,20 +40,7 @@ _: {
         nodejs_22
         typescript
         typescript-language-server
-        ((vue-language-server.override { pnpm_11_27_0 = pnpm_11; }).overrideAttrs (old: {
-          # pnpm checks workspace manifests during prune, so keep packages visible.
-          preInstall =
-            lib.replaceStrings
-              [ "CI=true pnpm prune --prod" ]
-              [
-                ''
-                  cp -a packages.dontpruneme packages
-                  CI=true pnpm prune --prod
-                  mv packages packages.pruned
-                ''
-              ]
-              old.preInstall;
-        }))
+        vue-language-server
 
         # Fonts for proper icon rendering
         nerd-fonts.roboto-mono
